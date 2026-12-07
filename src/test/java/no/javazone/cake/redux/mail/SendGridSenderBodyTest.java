@@ -7,8 +7,8 @@ import java.util.Collections;
 
 import static org.junit.Assert.assertTrue;
 
-// Exercises the SendGrid mail JSON, which is serialized with Jackson. Guards
-// against a Jackson upgrade changing the request body.
+// Seam: SendGridSender.buildBody. The SendGrid mail JSON is serialized with
+// Jackson; this guards the request body against a Jackson upgrade changing it.
 public class SendGridSenderBodyTest {
 
     @Test
@@ -21,8 +21,8 @@ public class SendGridSenderBodyTest {
 
         assertTrue(body, body.contains("\"subject\":\"Hello\""));
         assertTrue(body, body.contains("\"email\":\"program@java.no\""));
-        assertTrue(body, body.contains("\"email\":\"speaker@java.no\""));
-        assertTrue(body, body.contains("\"email\":\"bcc@java.no\""));
+        assertTrue(body, body.contains("\"to\":[{\"email\":\"speaker@java.no\"}]"));
+        assertTrue(body, body.contains("\"bcc\":[{\"email\":\"bcc@java.no\"}]"));
         assertTrue(body, body.contains("\"type\":\"text/html\""));
         assertTrue(body, body.contains("\"value\":\"<p>hi</p>\""));
     }
